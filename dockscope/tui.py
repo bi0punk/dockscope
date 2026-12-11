@@ -280,7 +280,8 @@ class DockscopeApp(App[None]):
         log = self.query_one("#logs", RichLog)
         log.clear()
         log.write(text or "(sin logs)")
-        self.audit.record("logs", target=name, detail={"tail": self.log_tail})
+        if not silent:
+            self.audit.record("logs", target=name, detail={"tail": self.log_tail})
 
     def _load_stats(self, *, silent: bool = False) -> None:
         name = self._selected_name
@@ -314,7 +315,8 @@ class DockscopeApp(App[None]):
                 ]
             )
         )
-        self.audit.record("stats", target=name)
+        if not silent:
+            self.audit.record("stats", target=name)
 
     def _confirm_action(self, action: str) -> None:
         if not self.allow_actions:
